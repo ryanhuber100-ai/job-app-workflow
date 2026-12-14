@@ -1,0 +1,22 @@
+# Default deny. Add public files here and in release.py deliberately.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/AGENTS.md
+!/WORKFLOW.md
+!/jobhunt.py
+!/release.py
+!/test_jobhunt.py
+!/templates/
+!/templates/profile.json
+!/templates/inventory.md
+!/templates/packet.md
+!/templates/Applications.csv
+!/templates/Interviews.csv
+!/templates/Outreach.csv
+!/templates/Priorities.csv
+!/templates/Targets.csv
+!/.github/
+!/.github/workflows/
+!/.github/workflows/check.yml

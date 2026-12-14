@@ -1,0 +1,27 @@
+{
+  "name": "",
+  "email": "",
+  "phone": "",
+  "location": "",
+  "portfolio": "",
+  "time_zone": "local",
+  "daily_cap": 5,
+  "currency": "USD",
+  "minimum_base": null,
+  "locations": [],
+  "work_authorization": "",
+  "sponsorship": "",
+  "travel": "",
+  "availability": "",
+  "preferences": "",
+  "gmail_account": "",
+  "google_account": "",
+  "sheet_id": "",
+  "inventory_doc_id": "",
+  "permissions": {
+    "inbox_read": false,
+    "tracker_write": false,
+    "applications": "review",
+    "outreach": "draft"
+  }
+}
