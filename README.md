@@ -1,8 +1,45 @@
-# Job Search Starter
+# Job Application Workflow
 
-Run an applicant-owned job search with a coding assistant, a private folder and a small Python helper. The assistant handles conversations, research, résumé review and connected apps. Python checks local inputs, catches duplicate records and produces dated checkpoints. No server or API keys are needed.
+Turn your résumé and job preferences into a private job search workspace. A coding assistant walks you through setup, helps tailor applications and keeps track of interviews. A small Python helper checks for duplicates, flags salary gaps and counts confirmed submissions.
 
-**Start in an independent clone.** Open just this repository in your assistant. Keep your private folder outside Git. A GitHub fork or a copy of the release ZIP contains only the workflow and blank templates.
+## Start here · copy this into Codex
+
+Open a **local** Codex session in an empty folder, or use another assistant that can read files and run commands on your computer. Paste the whole prompt below. If you already opened this project, the same prompt works there.
+
+```text
+Help me set up my own job search using https://github.com/ryanhuber100-ai/job-app-workflow
+
+If this project is already open, use it. Otherwise clone it into a new
+folder and work from there. Read README.md, AGENTS.md and WORKFLOW.md.
+Follow the guided onboarding in AGENTS.md, one short step at a time.
+Start with the demo, then help me build a private workspace outside Git.
+Ask what roles I want, review my résumé with me and offer optional
+Google connections. Finish with a review-only checkpoint and show me
+where everything lives. Do not submit applications or send messages.
+```
+
+**Have ready** a résumé or career notes, an idea of the jobs and locations you want, and your minimum annual base pay. You can start with local files and connect Google later. The helper needs Python 3.10+ and uses only the standard library.
+
+**Keep your details private.** Give the assistant a path to your résumé on your computer. Never upload it to this public repository, paste it into an issue or put credentials in the templates. Your working files live in a separate folder, usually `~/.jobhunt`.
+
+### If your assistant cannot clone the project
+
+[Download the ZIP](https://github.com/ryanhuber100-ai/job-app-workflow/archive/refs/heads/main.zip), extract it, and open the folder containing `jobhunt.py` in your assistant. Paste the prompt above. You can also use these terminal commands.
+
+```sh
+git clone https://github.com/ryanhuber100-ai/job-app-workflow.git
+cd job-app-workflow
+python jobhunt.py demo
+```
+
+### What the walkthrough covers
+
+1. **Try a fictional search.** See a confirmed application, a submission that needs verification and a role with uncertain pay.
+2. **Create your private workspace.** Choose your targets, pay floor, currency, travel preferences and daily limit. Review the facts extracted from your documents.
+3. **Choose a tracker.** Local CSV works immediately. With compatible connectors, your assistant can help create a private Google Sheet, read a selected Google Doc and check Gmail for employer replies. [Google setup and permissions](WORKFLOW.md#connect-google-services)
+4. **Run the first checkpoint.** See your target roles, priority employers and next steps. A new search should show zero submissions. Already applying? Reconcile your existing records before starting.
+
+Once setup is complete, skip to [your daily prompt](#run-a-day). If you prefer doing setup yourself, follow the steps below.
 
 ## Try it without an account
 
@@ -14,11 +51,7 @@ python jobhunt.py demo
 
 The temporary demo shows one confirmed submission, an uncertain attempt, an eligible role and a pay range that needs clarification. It never reads your home workspace or contacts an employer.
 
-## Set up your search
-
-**With an assistant**, open this repository and paste the following.
-
-> Read AGENTS.md and WORKFLOW.md. Onboard me in a new private workspace. Ask for my résumé, career evidence, target roles, locations, pay constraints and any priority employers. Offer local CSV or a new private Google Sheet. Help me connect and verify only the accounts I select. Show me the facts you extracted, flag gaps and run a review-only first pass. Do not submit, send, schedule or share anything.
+## Manual setup
 
 **From a terminal**, have a résumé or career notes ready and run the wizard.
 
@@ -63,6 +96,6 @@ This creates a new private review checklist and JSON manifest with the exact job
 
 Run `python -m unittest -v` and `python release.py` from a clean commit. The release builder checks a fixed list of paths, blank templates and common leakage patterns, then exports only the reviewed commit's approved files to a ZIP beside the repository. Review the contents before sharing. The check cannot find every kind of personal information.
 
-For a new GitHub repository, create an empty repository in your own account. Review `git log --all --oneline` and `git ls-files` first. In the starter directory only, use `git remote add origin YOUR_REPOSITORY_URL` followed by `git push -u origin main`. To share a customized version with no earlier history, unpack a reviewed release into an empty directory and initialize a fresh repository there. A push includes reachable history, including files deleted in later commits.
+You can use the workflow locally without pushing any changes. To update a clean clone, run `git pull --ff-only` from the project folder. Your private workspace stays separate. Review template changes before updating existing private files. Never rerun setup over an existing workspace.
 
 The starter has no chosen redistribution license. Choose terms you own and are comfortable granting before public distribution.
