@@ -18,7 +18,7 @@ PREAMBLE = r"""
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\raggedright
+\raggedright\spaceskip=3.12bp
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
 \newcounter{ResumePageCount}
@@ -61,7 +61,7 @@ def generate(data):
     title = clean(data.get("title", name + " Resume"))
     expected = [name, headline]
     lines = [PREAMBLE, r"\hypersetup{pdftitle={" + metadata(title) + r"},pdfauthor={" + metadata(name) + "}}",
-             r"\begin{document}", r"\fontsize{11bp}{13.25bp}\selectfont",
+             r"\begin{document}", r"\fontsize{11bp}{12.95bp}\selectfont",
              r"{\fontsize{22bp}{23bp}\selectfont\bfseries " + tex(name) + r"\par}",
              r"\vskip 2bp{\bfseries " + tex(headline) + r"\par}\vskip 1bp"]
     if data.get("location"):

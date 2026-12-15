@@ -84,6 +84,9 @@ def check_pdf(path, paragraphs, allowed_links):
         failures.append("ACTIVE_PDF")
     min_size = None; fill = []
     with pdfplumber.open(path) as pdf:
+        alternate = normalize(" ".join((page.extract_text() or "").replace("•", "") for page in pdf.pages))
+        if alternate != normalize(" ".join(paragraphs)):
+            failures.append("SECOND_READER_TEXT_MISMATCH")
         fill = [page_fill(page) for page in pdf.pages]
         for item in fill: failures.extend(item["failures"])
         characters = [c for page in pdf.pages for c in page.chars if c["text"].strip() and c["text"] not in ("•",)]
