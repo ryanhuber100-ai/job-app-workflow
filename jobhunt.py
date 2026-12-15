@@ -256,6 +256,27 @@ def snapshot(home, day, text):
     return Path(f.name)
 
 
+def resume_build(home, p, day, content, variant, cached):
+    from resume_latex import build
+    fingerprint = check(home, p, day)
+    require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", variant), "Use a simple revision name.")
+    src = (home / content).resolve()
+    require(src.is_relative_to(home) and src.suffix == ".json", "Use a private JSON draft.")
+    materials = home / "materials"
+    require(materials.resolve() == materials, "Use a local private materials directory.")
+    data = json.loads(src.read_text(encoding="utf-8-sig"))
+    require(isinstance(data, dict) and not set(data) - {"headline", "blocks", "link_label"},
+            "Use headline, blocks and optional link_label. Contact details come from profile.json.")
+    require(isinstance(data.get("blocks"), list) and all(
+        isinstance(b, dict) and "kind" in b and "text" in b and
+        (b["kind"] == "section" or isinstance(b.get("source"), str) and b["source"].strip())
+        for b in data["blocks"]), "Provide kind, text and a source reference for each claim.")
+    require("headline" in data, "Supply a headline.")
+    data.update(name=p["name"], email=p["email"], location=p["location"],
+                phone=p.get("phone"), link=p.get("portfolio"))
+    return build(data, materials / variant, cached, inventory_hash=fingerprint)
+
+
 def packet(home, p, day, company, req, resume):
     """Create a private draft only. No tracker edits or external actions."""
     inventory_hash = check(home, p, day)
@@ -269,10 +290,15 @@ def packet(home, p, day, company, req, resume):
             "Choose an existing PDF under the private materials folder.")
     content = pdf.read_bytes()
     require(content.startswith(b"%PDF-"), "File is missing a PDF header.")
+    digest = hashlib.sha256(content).hexdigest()
+    if pdf.parent != home / "materials":
+        qa = json.loads((pdf.parent / "qa.json").read_text(encoding="utf-8"))
+        require(qa.get("passed") is True and qa.get("filename") == pdf.name and
+                qa.get("pdf_hash") == digest and qa.get("inventory_sha256") == inventory_hash,
+                "Generated PDF or evidence changed. Rebuild and review the new revision.")
     folder = home / "runs" / day.isoformat()
     folder.mkdir(parents=True, exist_ok=True)
     dest = Path(tempfile.mkdtemp(prefix="packet-", dir=folder))
-    digest = hashlib.sha256(content).hexdigest()
     manifest = dict(date=str(day), application=row, resume=pdf.name, resume_sha256=digest,
                     inventory_sha256=inventory_hash, review="pending")
     save_json(dest / "manifest.json", manifest)
@@ -305,7 +331,10 @@ def demo(home):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["init", "setup", "doctor", "checkpoint", "snapshot", "demo", "packet"])
+    parser.add_argument("command", choices=["init", "setup", "doctor", "checkpoint", "snapshot", "demo", "packet", "resume"])
+    parser.add_argument("--content", default="resume.json", help="Draft relative to the private workspace")
+    parser.add_argument("--variant", help="New directory name under materials")
+    parser.add_argument("--cached", action="store_true", help="Use only cached Tectonic packages")
     parser.add_argument("--company")
     parser.add_argument("--req")
     parser.add_argument("--resume", help="PDF filename under the private materials folder")
@@ -326,7 +355,12 @@ def main():
         return
     p = load_profile(home)
     day = args.date or today(p)
-    if args.command == "packet":
+    if args.command == "resume":
+        if not args.variant:
+            parser.error("resume requires --variant")
+        print(resume_build(home, p, day, args.content, args.variant, args.cached))
+        print("Review all facts and the exact preview.png before using the PDF.")
+    elif args.command == "packet":
         if not all((args.company, args.req, args.resume)):
             parser.error("packet requires --company, --req and --resume")
         print(packet(home, p, day, args.company, args.req, args.resume))

@@ -1,0 +1,136 @@
+{
+  "headline": "Inventory Planning & Retail Operations",
+  "blocks": [
+    {
+      "kind": "section",
+      "text": "Profile"
+    },
+    {
+      "kind": "text",
+      "text": "Operations analyst who helps independent shops keep shelves stocked and resolve customer orders on time. Builds reporting tools for purchasing and support teams, follows discrepancies back to individual orders and teaches colleagues how to investigate exceptions.",
+      "source": "Fictional example 2"
+    },
+    {
+      "kind": "section",
+      "text": "Skills"
+    },
+    {
+      "kind": "skill",
+      "text": "Analysis: SQL, spreadsheets, inventory reconciliation, demand planning and cohort analysis",
+      "source": "Fictional example 4"
+    },
+    {
+      "kind": "skill",
+      "text": "Reporting: Tableau, dashboard design, data dictionaries, scheduled reports and accessibility testing",
+      "source": "Fictional example 5"
+    },
+    {
+      "kind": "skill",
+      "text": "Operations: Vendor coordination, order tracking, process mapping and staff training",
+      "source": "Fictional example 6"
+    },
+    {
+      "kind": "section",
+      "text": "Experience"
+    },
+    {
+      "kind": "employer",
+      "text": "Example Books Cooperative",
+      "source": "Fictional example 8"
+    },
+    {
+      "kind": "role",
+      "text": "Inventory Analyst, June 2022 to Present",
+      "source": "Fictional example 9"
+    },
+    {
+      "kind": "bullet",
+      "text": "Matched purchase orders to receipts at six stores and found that transfers between branches were counted as new purchases. Corrected the weekly buying report and worked with store managers to verify the revised totals against delivery slips.",
+      "source": "Fictional example 10"
+    },
+    {
+      "kind": "bullet",
+      "text": "Built a dashboard that shows which titles have open orders, available stock and pending returns. Buyers use it during Monday meetings to decide when to reorder and when to move copies between branches.",
+      "source": "Fictional example 11"
+    },
+    {
+      "kind": "bullet",
+      "text": "Traced a spike in late deliveries to a change in a distributor's cutoff time. Worked with the receiving team to revise the ordering schedule and monitored the next four weeks of shipments.",
+      "source": "Fictional example 12"
+    },
+    {
+      "kind": "bullet",
+      "text": "Compared demand for new releases with sales of similar titles from the previous season. Flagged school orders separately so a single bulk purchase would not distort the forecast for an entire category.",
+      "source": "Fictional example 13"
+    },
+    {
+      "kind": "bullet",
+      "text": "Documented the definition of an outstanding order and added automated checks for missing shipment dates, duplicate order numbers and returns recorded against the wrong store.",
+      "source": "Fictional example 14"
+    },
+    {
+      "kind": "bullet",
+      "text": "Designed a weekly stock count with department leads. Replaced a full-store checklist with a rotating list of high-risk items and tested the new procedure during the holiday season.",
+      "source": "Fictional example 15"
+    },
+    {
+      "kind": "bullet",
+      "text": "Trained twelve shift leads to investigate stock discrepancies using an order history view. Recorded common questions and added annotated examples to the training handbook.",
+      "source": "Fictional example 16"
+    },
+    {
+      "kind": "employer",
+      "text": "Sample Office Supply",
+      "source": "Fictional example 17"
+    },
+    {
+      "kind": "role",
+      "text": "Customer Operations Associate, July 2019 to May 2022",
+      "source": "Fictional example 18"
+    },
+    {
+      "kind": "bullet",
+      "text": "Reviewed requests for replacement shipments and compared them with carrier records. Identified duplicate requests from customers who had contacted both the store and the online support team.",
+      "source": "Fictional example 19"
+    },
+    {
+      "kind": "bullet",
+      "text": "Wrote a shared guide for refund decisions with examples of partial deliveries, damaged items and missing receipts. Reviewed the guide with finance before introducing it to the service team.",
+      "source": "Fictional example 20"
+    },
+    {
+      "kind": "bullet",
+      "text": "Created a spreadsheet to group unresolved tickets by age and reason. Team leads used the report to assign cases during shift changes and to escalate overdue supplier responses.",
+      "source": "Fictional example 21"
+    },
+    {
+      "kind": "bullet",
+      "text": "Tested a new checkout process with warehouse staff and reported cases where orders split across two locations displayed an incorrect delivery date. Verified each correction before launch.",
+      "source": "Fictional example 22"
+    },
+    {
+      "kind": "bullet",
+      "text": "Analyzed repeat calls about back orders and helped the purchasing team introduce a weekly update for customers waiting on delayed items.",
+      "source": "Fictional example 23"
+    },
+    {
+      "kind": "bullet",
+      "text": "Compared return rates across product lines and identified a packaging issue. Sent examples to the supplier and checked incoming shipments after the change.",
+      "source": "Fictional example 24"
+    },
+    {
+      "kind": "section",
+      "text": "Education"
+    },
+    {
+      "kind": "text",
+      "text": "Example College, Bachelor of Arts in Business Administration, 2019",
+      "source": "Fictional example 26"
+    },
+    {
+      "kind": "text",
+      "text": "Coursework in statistics, supply chain management and accounting",
+      "source": "Fictional example 27"
+    }
+  ]
+}

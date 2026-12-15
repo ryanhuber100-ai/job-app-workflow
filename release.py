@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FILES = {
+    "resume_latex.py", "resume_qa.py", "requirements-latex.txt", "test_latex.py", "templates/resume.example.json",
     ".gitignore", ".gitattributes", ".github/workflows/check.yml",
     "README.md", "AGENTS.md", "WORKFLOW.md", "jobhunt.py", "test_jobhunt.py", "release.py",
     "templates/inventory.md", "templates/profile.json", "templates/packet.md",

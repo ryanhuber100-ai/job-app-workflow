@@ -7,6 +7,11 @@
 !/WORKFLOW.md
 !/jobhunt.py
 !/release.py
+!/resume_latex.py
+!/resume_qa.py
+!/requirements-latex.txt
+!/test_latex.py
+!/templates/resume.example.json
 !/test_jobhunt.py
 !/templates/
 !/templates/profile.json
